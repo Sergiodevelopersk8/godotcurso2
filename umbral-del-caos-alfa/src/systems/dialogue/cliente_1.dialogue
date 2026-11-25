@@ -1,7 +1,15 @@
 import "res://src/systems/dialogue/pregunta_1.dialogue" as preguntas
 
 ~ start
-Gustavo: ¡Hola! Quisiera una memela, por favor.
-- de que salsa
-	=> preguntas/start
+Gabriel: ¡Buenas noches ! ¿todavia tiene servicio ? 
+mariana: Buenas noches 
+- Si todavia, que quieres que te de   ? 
+	=> atendiendo
+- lamentablemente no  ? 
+=> END
+
+~ atendiendo
+Gabriel: dame una memela roja por favor 
+marian: ahorita te preparo la roja
+
 => END

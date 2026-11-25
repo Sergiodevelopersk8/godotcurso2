@@ -7,6 +7,18 @@ var memela_entregada_al_cliente: bool = false
 
 @export var dialogue_start_node: String = "start"
 
+
+func _ready() -> void:
+	super._ready()
+	if walk and walk.has_method("set_follow_player"):
+		walk.set_follow_player(true)
+	if state_machine:
+		state_machine.change_state("Walk")
+
+
+
+
+
 # Método que se ejecuta cuando el jugador interactúa con el cliente
 # En Gabriel_Customer.gd
 # Método que se ejecuta cuando el jugador presiona la tecla de interacción con Gabriel
@@ -52,4 +64,4 @@ func receive_object(object: Interact) -> bool:
 
 
 func completar_pedido():
-	print("ya se completo la mememla entregada")
+	GameManager.entregar_memela()

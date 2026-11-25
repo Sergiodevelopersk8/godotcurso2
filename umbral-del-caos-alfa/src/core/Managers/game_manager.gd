@@ -8,7 +8,7 @@ signal minijuego_memelas_completado
 signal player_health_changed(nueva_vida: int)
 
 # Estado del Minijuego
-const MEMELAS_OBJETIVO: int = 3
+const MEMELAS_OBJETIVO: int = 1
 var memelas_entregadas: int = 0
 
 # Atributos del Jugador
@@ -17,6 +17,7 @@ var player_health: int = 100
 var is_following_player : bool = false 
 
 var received : bool  = false 
+
 
 func entregar_memela() -> void:
 	memelas_entregadas += 1

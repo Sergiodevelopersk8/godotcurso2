@@ -11,6 +11,7 @@ class_name CharacterNPC
 @onready var interaccion: Interact = $Interact
 
 @onready var state_machine: Node = $NPCStateMachine
+@onready var walk: NPCWalk = $NPCStateMachine/Walk
 
 var is_dialogue_active: bool = false
 var can_start_dialogue: bool = true
@@ -35,6 +36,9 @@ func _physics_process(delta: float) -> void:
 	if state_machine:
 		if state_machine.has_method("physics_update"):
 			state_machine.physics_update(delta)
+
+
+
 
 
 

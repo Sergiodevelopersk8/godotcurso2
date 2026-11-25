@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://vktjm7qmqdb4" path="res://src/entities/Objects_scenes/mesa.tscn" id="8_rrsh6"]
 [ext_resource type="PackedScene" uid="uid://ch0pdh0d5cejh" path="res://src/entities/interactables/memela.scn" id="8_v0810"]
 [ext_resource type="Texture2D" uid="uid://v27dtwrnd6q6" path="res://assets/textura/red_brick/textures/red_brick_diff_1k.jpg" id="11_0h81o"]
+[ext_resource type="Resource" uid="uid://dqut6cyxvqpvg" path="res://src/systems/dialogue/Tia_mercado.dialogue" id="12_mq3l5"]
 [ext_resource type="Texture2D" uid="uid://1cg0ovbhtujj" path="res://assets/textura/corrugated_iron/textures/corrugated_iron_02_disp_1k.png" id="12_ndlcb"]
 [ext_resource type="PackedScene" uid="uid://brwsogoc7yrlh" path="res://src/entities/npcs/npc_prueba_character.tscn" id="13_ov8ww"]
 [ext_resource type="Resource" uid="uid://dw68me6l7yxs5" path="res://src/systems/dialogue/cliente_1.dialogue" id="14_3vqyl"]
@@ -162,7 +163,11 @@ idName = "Gustavo"
 
 [node name="Tia" parent="npcs" unique_id=1025598010 instance=ExtResource("14_v0810")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.227376, 0, -9.534441)
-speed = 2.5
+dialogue_resource = ExtResource("12_mq3l5")
+idName = "tia"
+
+[node name="InDialogue" parent="npcs/Tia/NPCStateMachine" parent_id_path=PackedInt32Array(1025598010, 1130951998) index="2" unique_id=901840289]
+dialogue_resource = ExtResource("12_mq3l5")
 
 [node name="Gabriel" parent="npcs" unique_id=1996590776 instance=ExtResource("15_v0810")]
 memela_pedido = "Memela roja"
@@ -208,5 +213,6 @@ transform = Transform3D(-0.9456465, 0, -0.3251963, 0, 1, 0, 0.3251963, 0, -0.945
 collision_mask = 7
 
 [editable path="npcs/Gustavo"]
+[editable path="npcs/Tia"]
 [editable path="npcs/Gabriel"]
 [editable path="Comal"]

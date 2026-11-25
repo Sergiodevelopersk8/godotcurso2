@@ -2,6 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://brwsogoc7yrlh" path="res://src/entities/npcs/npc_prueba_character.tscn" id="1_8uflp"]
 [ext_resource type="Script" uid="uid://7xne7w2506xk" path="res://src/entities/npcs/scripts_npc/tia.gd" id="2_8nwnt"]
+[ext_resource type="Script" uid="uid://l4n0gfdpq7d0" path="res://src/entities/interactables/tia_interact.gd" id="3_0jvhk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_e7fo4"]
 
 [node name="Tia" unique_id=1025598010 instance=ExtResource("1_8uflp")]
 script = ExtResource("2_8nwnt")
+dialogue_start_node = "start"
+speed = 2.5
+
+[node name="look_me" parent="." index="3" unique_id=1988903682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50921154, 0.6519904, -0.03288667)
+
+[node name="Interact" parent="." index="4" unique_id=1190471633]
+script = ExtResource("3_0jvhk")
+id = "Tia"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="5" unique_id=317857921]
+transform = Transform3D(0.15265901, 0, 0, 0, 0.12611996, 0, 0, 0, 0.42155576, 0.4266399, 0.6021766, 0)
+mesh = SubResource("BoxMesh_e7fo4")
