@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bas82okb3g6c6"]
+
+[ext_resource type="Texture2D" uid="uid://5bdivgfpic0x" path="res://PXUI-Basic/panel_Example1.png" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://b38iaolicunwd" path="res://main.gd" id="1_r0du0"]
+[ext_resource type="Texture2D" uid="uid://ms4etebaf2hm" path="res://PXUI-Basic/arrow_example.png" id="2_uu6xs"]
+[ext_resource type="FontFile" uid="uid://g2tkvq415uhs" path="res://PixelAE-Bold.ttf" id="3_cm0pq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rxg2q"]
+texture = ExtResource("1_glv2v")
+texture_margin_left = 14.516837
+texture_margin_top = 9.609713
+texture_margin_right = 16.490524
+texture_margin_bottom = 10.386321
+region_rect = Rect2(28.200027, 29.399994, 396, 92.8)
+
+[sub_resource type="Animation" id="Animation_uu6xs"]
+resource_name = "MasTexto"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(857.48315, 125.39029), Vector2(857.483, 129.245), Vector2(857.48315, 125.39029)]
+}
+
+[sub_resource type="Animation" id="Animation_r0du0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(857.48315, 125.39029)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cm0pq"]
+_data = {
+&"MasTexto": SubResource("Animation_uu6xs"),
+&"RESET": SubResource("Animation_r0du0")
+}
+
+[sub_resource type="Animation" id="Animation_cm0pq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fos0i"]
+resource_name = "TextoAnimado"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish_show_text"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3dxm6"]
+_data = {
+&"RESET": SubResource("Animation_cm0pq"),
+&"TextoAnimado": SubResource("Animation_fos0i")
+}
+
+[node name="Control" type="Control" unique_id=198784125]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -37.0
+offset_right = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r0du0")
+texts = Array[String](["Hola zorrita", "como estas", "jajsjajsajsjasja"])
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1262587877]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45900002
+anchor_top = 1.0
+anchor_right = 0.45900002
+anchor_bottom = 1.0
+offset_left = -439.768
+offset_top = -253.0
+offset_right = 450.232
+offset_bottom = -80.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rxg2q")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1900016412]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.17785347, 0.17785347, 0.17785347, 1)
+theme_override_fonts/normal_font = ExtResource("3_cm0pq")
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "Probando...."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Control" type="Control" parent="PanelContainer" unique_id=1427821590]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/Control" unique_id=1921011437]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.5094604
+offset_top = -27.613678
+offset_right = 36.104187
+offset_bottom = 0.38812256
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 1.5707964
+texture = ExtResource("2_uu6xs")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer" unique_id=1528760000]
+libraries/ = SubResource("AnimationLibrary_cm0pq")
+speed_scale = 1.5
+
+[node name="AnimationText" type="AnimationPlayer" parent="PanelContainer" unique_id=959372250]
+libraries/ = SubResource("AnimationLibrary_3dxm6")

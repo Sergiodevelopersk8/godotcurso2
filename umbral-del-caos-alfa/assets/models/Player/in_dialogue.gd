@@ -5,6 +5,9 @@ extends PlayerState
 
 var original_camera_rotation: Vector3
 var original_player_rotation: Vector3
+# Señal opcional para notificar que el diálogo de este NPC acaba de terminar.
+signal dialogue_finished
+
 
 func enter(_msg := {}) -> void:
 	can_rotate_camera = false
@@ -60,9 +63,6 @@ func enfocar_camara_hacia(target_position: Vector3) -> void:
 	tween.tween_property(player.camera_3d, "rotation:x", target_cam_rot_x, 0.6)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-
-
-
 func exit() -> void:
 	if player:
 		if player.ray_cast_interactuar:
@@ -70,3 +70,11 @@ func exit() -> void:
 		if player.camera_3d:
 			var tween = create_tween()
 			tween.tween_property(player.camera_3d, "rotation", original_camera_rotation, 0.4)
+
+
+# Ejemplo dentro de la función que se ejecuta al cerrarse el diálogo en NPCInDialogue:
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	# Emite la señal antes o después de cambiar a Idle para que el NPC pueda reaccionar.
+	dialogue_finished.emit()
+	# Regresa el estado del NPC a Idle como ya lo hacía normalmente.
+	#transition.emit(self, "Idle")
