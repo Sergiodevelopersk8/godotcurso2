@@ -35,3 +35,5 @@ spring_length = 1.5
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Head/SpringArm3D" unique_id=1831338589]
 material_override = SubResource("StandardMaterial3D_onrkg")
 radius = 0.005
+
+[node name="grabbedanchor" type="Marker3D" parent="Head/SpringArm3D" unique_id=1255142601]

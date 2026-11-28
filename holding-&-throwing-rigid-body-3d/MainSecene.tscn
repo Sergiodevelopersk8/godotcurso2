@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://damqbogc6ifp7"]
 
 [ext_resource type="PackedScene" uid="uid://5328c54allqt" path="res://player.tscn" id="1_n35r8"]
+[ext_resource type="PackedScene" uid="uid://bnnabp3oesd35" path="res://ridgi_box.tscn" id="2_csnti"]
 
 [sub_resource type="Environment" id="Environment_n35r8"]
 ambient_light_color = Color(0.9929301, 0.9929301, 0.99293, 1)
@@ -17,3 +18,11 @@ use_collision = true
 size = Vector3(20, 1, 20)
 
 [node name="Player" parent="." unique_id=384802331 instance=ExtResource("1_n35r8")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2097899578]
+transform = Transform3D(1, 0, 0, 0, 0.0058435625, 0.99998295, 0, -0.99998295, 0.0058435625, 0, 6.4014864, 0.59839773)
+light_energy = 5.127
+light_indirect_energy = 4.238
+
+[node name="RidgiBox" parent="." unique_id=1154411122 instance=ExtResource("2_csnti")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1520107, -4.4374275)

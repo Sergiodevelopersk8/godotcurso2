@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bnnabp3oesd35"]
+
+[ext_resource type="Script" uid="uid://cgios0ewk4m8u" path="res://ridgi_box.gd" id="1_yq0e7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfaot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_e7fo4"]
+size = Vector3(0.8818115, 0.93762815, 0.90473634)
+
+[node name="RidgiBox" type="RigidBody3D" unique_id=1154411122]
+script = ExtResource("1_yq0e7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=332012884]
+shape = SubResource("BoxShape3D_bfaot")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1858595102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08420096, 0.007956713, -0.04592651)
+mesh = SubResource("BoxMesh_e7fo4")

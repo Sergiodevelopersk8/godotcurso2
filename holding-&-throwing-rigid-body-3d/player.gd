@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 @onready var head: Node3D = $Head
+@onready var grabbedanchor: Marker3D = $Head/SpringArm3D/grabbedanchor
+
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var MOUSE_SENS: float = 0.005
