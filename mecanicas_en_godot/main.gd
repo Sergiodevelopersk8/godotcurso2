@@ -49,6 +49,8 @@ func _process(_delta: float) -> void:
 
 # Avanza a la siguiente línea del diálogo o cierra el panel si ya no quedan más.
 func next_text() -> void:
+	# texts.size() - 1 vale 2 (el índice de la última línea válida).
+	# Solo avanzamos si 'current_text' todavía es menor que ese último índice.
 	# Verifica si todavía existe una siguiente línea después de 'current_text'.
 	if current_text < texts.size() - 1:
 		current_text += 1

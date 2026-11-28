@@ -159,7 +159,7 @@ func process_input(delta: float) -> Vector3:
 #--------- FUNCIONES PROPIAS -----------
 
 
-# Rota la c?mara siguiendo el movimiento del rat?n.
+# Rota la camara siguiendo el movimiento del rat?n.
 func rotate_camera(event: InputEventMouseMotion) -> void:
 	# Llama al metodo rotate_y para realizar esta accion en este punto.
 	rotate_y(deg_to_rad(-event.relative.x * mouse_sens))

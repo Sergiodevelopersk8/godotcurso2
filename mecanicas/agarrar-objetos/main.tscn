@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dc2a8ct2eviu2"]
+
+[ext_resource type="PackedScene" uid="uid://dyc8fxpraxpfx" path="res://player.tscn" id="1_ig7tw"]
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
+rough = true
+absorbent = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.06666667, 0.03529412, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e7fo4"]
+material = SubResource("StandardMaterial3D_0xm2m")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+
+[node name="Main" type="Node3D" unique_id=1000363036]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2119029417]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1177117008]
+transform = Transform3D(1, 0, 0, 0, 0.10468097, 0.9945059, 0, -0.9945059, 0.10468097, 0.87670803, 19.165333, -0.21328259)
+light_energy = 1.795
+sky_mode = 1
+
+[node name="Player" parent="." unique_id=163133328 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.077653, 0)
+collision_layer = 4
+collision_mask = 3
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1006256472 groups=["agarrable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2095485, 1.6381156)
+collision_layer = 2
+collision_mask = 7
+physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=538727489]
+mesh = SubResource("BoxMesh_e7fo4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RigidBody3D/MeshInstance3D" unique_id=710964424]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D/MeshInstance3D/StaticBody3D" unique_id=779734681]
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1889360393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14941406, 0, 3.7530212)
+size = Vector3(16.46875, 1, 22.175842)

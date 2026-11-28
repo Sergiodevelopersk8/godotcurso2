@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dyc8fxpraxpfx"]
+
+[ext_resource type="Texture2D" uid="uid://c4jcwdbtgqgmf" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://chvvevhmgqp5a" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh265"]
+albedo_texture = ExtResource("1_4flbx")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_e7fo4"]
+material = SubResource("StandardMaterial3D_sh265")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sh265"]
+
+[node name="Player" type="CharacterBody3D" unique_id=163133328]
+script = ExtResource("1_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=263781566]
+layers = 2
+mesh = SubResource("CapsuleMesh_e7fo4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1234423596]
+shape = SubResource("CapsuleShape3D_sh265")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1710160365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5631126, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=1849206251]
+transform = Transform3D(-0.99448854, 0, 0.10484551, 0, 1, 0, -0.10484551, 0, -0.99448854, 0, 0, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Pivot/Camera3D" unique_id=722801380]
+transform = Transform3D(0.97821385, -0.20759988, 9.07448e-09, 0, -4.371139e-08, -1, 0.20759988, 0.97821385, -4.2759083e-08, 0, 0, 0)
+debug_shape_custom_color = Color(0.68984467, 0.7989987, 0.0878189, 1)
+
+[node name="Marker3D" type="Marker3D" parent="Pivot" unique_id=403988339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11878133, 1.6282682)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=823384744]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2113443338]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
