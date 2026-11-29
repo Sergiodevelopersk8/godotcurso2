@@ -13,6 +13,7 @@ radius = 0.1
 albedo_color = Color(1, 0.105882354, 0.0627451, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=384802331]
+collision_layer = 2
 script = ExtResource("1_4flbx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=169426231]
@@ -24,7 +25,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1177034824]
 
-[node name="ShapeCast3D" type="ShapeCast3D" parent="Head" unique_id=1551213840]
+[node name="ObjectGrabbedShape" type="ShapeCast3D" parent="Head" unique_id=1551213840]
 shape = SubResource("SphereShape3D_4flbx")
 target_position = Vector3(0, 0, -2.5)
 collision_mask = 5

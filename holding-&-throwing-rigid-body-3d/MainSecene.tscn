@@ -1,16 +1,22 @@
 [gd_scene format=3 uid="uid://damqbogc6ifp7"]
 
 [ext_resource type="PackedScene" uid="uid://5328c54allqt" path="res://player.tscn" id="1_n35r8"]
+[ext_resource type="Texture2D" uid="uid://c4otoc63lje3r" path="res://cielo.png" id="1_sx34g"]
 [ext_resource type="PackedScene" uid="uid://bnnabp3oesd35" path="res://ridgi_box.tscn" id="2_csnti"]
+[ext_resource type="Shader" uid="uid://cyi30a5pi0m4t" path="res://cielo.gdshader" id="4_1qaoy"]
 
-[sub_resource type="Environment" id="Environment_n35r8"]
-ambient_light_color = Color(0.9929301, 0.9929301, 0.99293, 1)
-ambient_light_energy = 7.81
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1w5j"]
+shader = ExtResource("4_1qaoy")
+shader_parameter/sky_texture = ExtResource("1_sx34g")
+
+[sub_resource type="Sky" id="Sky_swv2c"]
+sky_material = SubResource("ShaderMaterial_t1w5j")
+
+[sub_resource type="Environment" id="Environment_e7fo4"]
+background_mode = 2
+sky = SubResource("Sky_swv2c")
 
 [node name="MainScene" type="Node3D" unique_id=1247295482]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1384783748]
-environment = SubResource("Environment_n35r8")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=954821658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5129219, 0)
@@ -26,3 +32,6 @@ light_indirect_energy = 4.238
 
 [node name="RidgiBox" parent="." unique_id=1154411122 instance=ExtResource("2_csnti")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1520107, -4.4374275)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1860305956]
+environment = SubResource("Environment_e7fo4")

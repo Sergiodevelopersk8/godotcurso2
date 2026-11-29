@@ -2,11 +2,12 @@ extends CharacterBody3D
 
 @onready var head: Node3D = $Head
 @onready var grabbedanchor: Marker3D = $Head/SpringArm3D/grabbedanchor
+@onready var object_grabbed_shape: ShapeCast3D = $Head/ObjectGrabbedShape
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var MOUSE_SENS: float = 0.005
-
+var grabbed_object  : RigidBody3D =  null
 
 
 func _ready() -> void:
@@ -41,3 +42,24 @@ func _input(event: InputEvent):
 		rotate_y(y_rot)
 		var x_tilt : float  = -event.relative.y * MOUSE_SENS
 		head.rotate_x(x_tilt) 
+	elif event is InputEventMouseButton:
+		if Input.is_action_just_pressed("interact"):
+			if grabbed_object:
+				grabbed_object = null
+			elif object_grabbed_shape.is_colliding():
+				var collided = object_grabbed_shape.get_collision_result()[0]["collider"]
+				print(collided)
+				if collided is ridgiBox:
+					if !grabbed_object:
+						try_grabbing(collided)
+		elif Input.is_action_just_pressed("interact2"):
+			if grabbed_object:
+				throw_object()
+	
+
+func try_grabbing(collided):
+	pass
+
+
+func throw_object():
+	pass
