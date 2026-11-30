@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bnnabp3oesd35" path="res://ridgi_box.tscn" id="2_csnti"]
 [ext_resource type="Shader" uid="uid://cyi30a5pi0m4t" path="res://cielo.gdshader" id="4_1qaoy"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qaoy"]
+albedo_color = Color(1, 1, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t1w5j"]
 shader = ExtResource("4_1qaoy")
 shader_parameter/sky_texture = ExtResource("1_sx34g")
@@ -16,18 +19,21 @@ sky_material = SubResource("ShaderMaterial_t1w5j")
 background_mode = 2
 sky = SubResource("Sky_swv2c")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qaoy"]
-albedo_color = Color(1, 1, 0, 1)
-
 [node name="MainScene" type="Node3D" unique_id=1247295482]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1922012459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0258439, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+material = SubResource("StandardMaterial3D_1qaoy")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1860305956]
 environment = SubResource("Environment_e7fo4")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=954821658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5129219, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5139856, 0.0058813095, -6.378479)
 use_collision = true
-size = Vector3(20, 1, 20)
+size = Vector3(7.1237793, 1.4099121, 1.616333)
 material = SubResource("StandardMaterial3D_1qaoy")
 
 [node name="Player" parent="." unique_id=384802331 instance=ExtResource("1_n35r8")]
