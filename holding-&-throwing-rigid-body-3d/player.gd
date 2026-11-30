@@ -1,145 +1,184 @@
+# Indica que este script extiende la funcionalidad de un nodo CharacterBody3D,
+# ideal para personajes controlados por código que usan move_and_slide() y responden a colisiones.
 extends CharacterBody3D
-# Script de control para el jugador en 3D: movimiento, cámara, agarre de RigidBody3D y lanzamiento.
 
 # --- Referencias a nodos hijos ---
-# @onready espera a que el árbol de nodos esté listo antes de asignar las referencias.
+# @onready retrasa la asignación de estas variables hasta que todo el árbol de nodos de la escena
+# haya terminado de cargarse y esté listo en memoria (justo antes de ejecutar _ready()).
 
-# Pivote de mirada vertical (rota en X para mirar arriba y abajo sin girar todo el cuerpo).
+# Guarda la referencia al nodo hijo "Head" (de tipo Node3D), que actuará como pivote de mirada vertical.
 @onready var head: Node3D = $Head
 
-# Punto objetivo donde se dirige el objeto agarrado.
-# Está colgado de un SpringArm3D para que el punto de agarre se acerque si hay una pared enfrente.
-@onready var grabbedanchor: Marker3D = $Head/SpringArm3D/grabbedanchor
+# Guarda la referencia al Marker3D "grabbedanchor" dentro de SpringArm3D, que marca el punto
+# objetivo al que se intentará llevar el objeto sostenido.
+@onready var grabbed_anchor: Marker3D = $Head/SpringArm3D/grabbedanchor
 
-# Detector volumétrico frente a la vista para encontrar objetos agarrables cerca de la mira.
-@onready var object_grabbed_shape: ShapeCast3D = $Head/ObjectGrabbedShape
+# Guarda la referencia al ShapeCast3D "ObjectGrabbedShape", usado para detectar objetos
+# agarrables frente a la vista del jugador con una forma geométrica (no solo un rayo fino).
+@onready var grab_cast: ShapeCast3D = $Head/ObjectGrabbedShape
 
-# Cámaras alternativas para cambiar entre vista en tercera y primera persona.
-@onready var tercerapersona: Camera3D = $tercerapersona
-@onready var first_person: Camera3D = $Head/Camera3D
+# Guarda la referencia a la cámara en tercera persona ubicada como hijo directo de este personaje.
+@onready var third_person_cam: Camera3D = $tercerapersona
+
+# Guarda la referencia a la cámara en primera persona ubicada dentro de "Head".
+@onready var first_person_cam: Camera3D = $Head/Camera3D
 
 # --- Constantes y variables de estado ---
 
-# Velocidad de desplazamiento horizontal en unidades/metros por segundo.
-const SPEED = 5.0
+# Constante de velocidad horizontal (5.0 unidades/metros por segundo); ':=' infiere el tipo float.
+const SPEED := 5.0
 
-# Impulso vertical inicial al saltar.
-const JUMP_VELOCITY = 4.5
+# Constante de velocidad vertical inicial al saltar (4.5 unidades/metros por segundo hacia arriba).
+const JUMP_VELOCITY := 4.5
 
-# Sensibilidad del ratón para convertir píxeles de movimiento en rotación (radianes).
-var MOUSE_SENS: float = 0.005
+# Constante que define la fuerza/magnitud del impulso aplicado al lanzar un objeto.
+const THROW_FORCE := 5.0
 
-# Referencia al RigidBody3D que se está sosteniendo actualmente (null si no hay ninguno).
-var grabbed_object : RigidBody3D = null
+# Constante de sensibilidad del ratón: convierte píxeles de movimiento relativo en radianes.
+const MOUSE_SENS := 0.005
 
-# Controla qué cámara está activa: false = primera persona, true = tercera persona.
-var is_camera = false
+# Variable que almacena el RigidBody3D actualmente agarrado; vale 'null' cuando no se sostiene nada.
+var grabbed_object: RigidBody3D = null
+
+# Variable booleana que indica qué cámara está activa (false = primera persona, true = tercera persona).
+var use_third_person := false
 
 
+# Función de ciclo de vida de Godot que se ejecuta una sola vez cuando el nodo entra al árbol listo.
 func _ready() -> void:
-	# Captura y oculta el cursor en el centro de la pantalla al iniciar la escena.
+	# Captura el cursor dentro de la ventana del juego y lo oculta para controlar la cámara con el ratón.
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
+# Función de ciclo de vida física: se ejecuta en intervalos fijos (por defecto 60 veces por segundo).
+# 'delta' es el tiempo exacto en segundos transcurrido desde el paso físico anterior.
 func _physics_process(delta: float) -> void:
-	# Ejecuta la lógica física en cada paso fijo del motor (delta = tiempo del paso físico).
-	move_player(delta)
+	# Calcula y aplica gravedad al caer o impulso vertical al saltar según el estado en el suelo.
+	_apply_gravity_and_jump(delta)
+	# Lee las entradas de movimiento horizontal y actualiza velocity.x y velocity.z.
+	_move_horizontal()
+	# Mueve el CharacterBody3D aplicando 'velocity', desliza/resuelve colisiones y actualiza is_on_floor().
+	move_and_slide()
+	# Si hay un objeto agarrado, calcula y aplica su velocidad física para llevarlo hacia 'grabbed_anchor'.
+	_update_grabbed_object(delta)
 
 
-func move_player(delta):
-	# 1. Gravedad: si el personaje no está en el suelo, acumula aceleración gravitatoria.
+# Función de ciclo de vida para eventos de entrada (ratón, teclado, botones) en cuanto ocurren.
+func _input(event: InputEvent) -> void:
+	# Comprueba si el evento recibido es un movimiento del ratón.
+	if event is InputEventMouseMotion:
+		# Rota todo el CharacterBody3D en el eje Y (izquierda/derecha) según el desplazamiento horizontal del ratón.
+		rotate_y(-event.relative.x * MOUSE_SENS)
+		# Rota solo 'head' en el eje X (arriba/abajo) según el desplazamiento vertical del ratón.
+		head.rotate_x(-event.relative.y * MOUSE_SENS)
+		# Limita la inclinación vertical de 'head' entre -85° y +85° (convertidos a radianes)
+		# para evitar que la cámara dé vueltas completas o se invierta.
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
+
+	# Comprueba si se acaba de pulsar (en este frame) la acción "change_camera" del Input Map.
+	if Input.is_action_just_pressed("change_camera"):
+		# Alterna entre la cámara en primera persona y la cámara en tercera persona.
+		_toggle_camera()
+
+	# Comprueba si se acaba de pulsar la acción "interact" del Input Map.
+	if Input.is_action_just_pressed("interact"):
+		# Si ya se está sosteniendo un objeto...
+		if grabbed_object:
+			# ...lo suelta limpiando la referencia.
+			release_object()
+		# Si no se sostiene ningún objeto...
+		else:
+			# ...intenta detectar y agarrar un objeto válido desde el ShapeCast3D.
+			_try_grab_from_cast()
+
+	# Si se acaba de pulsar "interact2" Y actualmente existe un objeto agarrado...
+	if Input.is_action_just_pressed("interact2") and grabbed_object:
+		# ...lanza el objeto hacia adelante y lo suelta.
+		throw_object()
+
+
+# Función auxiliar privada ('_') que gestiona gravedad en el aire y salto en el suelo.
+func _apply_gravity_and_jump(delta: float) -> void:
+	# Si el personaje NO está tocando el suelo...
 	if not is_on_floor():
+		# ...suma la gravedad del proyecto multiplicada por 'delta' para acelerar la caída de forma constante.
 		velocity += get_gravity() * delta
-
-	# 2. Salto: aplica impulso hacia arriba solo al presionar el botón si está tocando el suelo.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	# En caso contrario (sí está en el suelo), revisa si se presionó "ui_accept" (ej. espacio/enter).
+	elif Input.is_action_just_pressed("ui_accept"):
+		# Asigna la velocidad vertical inicial hacia arriba para iniciar el salto.
 		velocity.y = JUMP_VELOCITY
 
-	# 3. Movimiento horizontal:
-	# Lee las 4 direcciones configuradas en Input Map como un Vector2.
+
+# Función auxiliar privada que calcula el desplazamiento horizontal del personaje.
+func _move_horizontal() -> void:
+	# Obtiene un Vector2 con las entradas de las 4 acciones (-1 a 1 en X e Y); evita mayor velocidad en diagonal.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	# Convierte la entrada local (X = izquierda/derecha, Z = adelante/atrás) a dirección global
-	# usando la orientación actual del jugador (transform.basis) y normaliza para evitar mayor velocidad en diagonal.
-	var move_direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	# Convierte el Vector2 (x, y) a Vector3 (x, 0, y), lo transforma de espacio local a global usando
+	# la orientación actual del jugador (transform.basis) y lo normaliza a longitud 1.
+	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
-	if move_direction:
-		velocity.x = move_direction.x * SPEED
-		velocity.z = move_direction.z * SPEED
+	# Si hay una dirección de movimiento distinta de cero (el jugador está presionando teclas)...
+	if direction:
+		# ...asigna la velocidad horizontal deseada en X y Z.
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	# Si no hay entrada de movimiento...
 	else:
-		# Desacelera suavemente hacia 0 cuando no hay teclas de movimiento presionadas.
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
-
-	# Aplica el movimiento, resuelve colisiones y actualiza estados como is_on_floor().
-	move_and_slide()
-
-	# 4. Física del objeto agarrado:
-	# En lugar de teletransportarlo, calcula la velocidad necesaria para llegar a grabbedanchor
-	# en un paso físico (delta), permitiendo que colisione con el entorno de forma física.
-	if grabbed_object:
-		# var target_pos : Vector3 = grabbedanchor.global_position # (Alternativa sin física: teletransporte directo)
-		var target_pos : Vector3 = grabbedanchor.global_position
-		var current_pos : Vector3 = grabbed_object.global_position
-		var direction = target_pos - current_pos
-		var required_velocity = direction / delta
-		# Diferencia entre la velocidad deseada y la actual (calculada en el script original, no usada abajo).
-		var velocity_correction = required_velocity - grabbed_object.linear_velocity
-		grabbed_object.linear_velocity = required_velocity
-		# Reduce el giro residual para que el objeto no rote sin control mientras lo llevas.
-		grabbed_object.angular_velocity *= 0.1
-
-	# 5. Cambio de cámara: alterna cuál cámara tiene 'current = true' al pulsar "change_camera".
-	if Input.is_action_just_pressed("change_camera") and !is_camera:
-		tercerapersona.current = true
-		first_person.current = false
-		is_camera = true
-	elif Input.is_action_just_pressed("change_camera") and is_camera:
-		tercerapersona.current = false
-		first_person.current = true
-		is_camera = false
+		# ...reduce gradualmente velocity.x hacia 0.0 usando SPEED como paso de desaceleración.
+		velocity.x = move_toward(velocity.x, 0.0, SPEED)
+		# ...reduce gradualmente velocity.z hacia 0.0 usando SPEED como paso de desaceleración.
+		velocity.z = move_toward(velocity.z, 0.0, SPEED)
 
 
-func _input(event: InputEvent):
-	# Rotación de vista con el movimiento del ratón.
-	if event is InputEventMouseMotion:
-		# Gira todo el cuerpo en Y para mirar izquierda y derecha.
-		var y_rot : float = -event.relative.x * MOUSE_SENS
-		rotate_y(y_rot)
-		# Inclina solo 'head' en X para mirar arriba y abajo.
-		var x_tilt : float = -event.relative.y * MOUSE_SENS
-		head.rotate_x(x_tilt)
+# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'grabbed_anchor'.
+func _update_grabbed_object(delta: float) -> void:
+	# Si no hay ningún objeto agarrado ('null'), sale temprano de la función sin hacer nada.
+	if not grabbed_object:
+		return
 
-	# Acciones con botones del ratón.
-	elif event is InputEventMouseButton:
-		# Acción principal de agarrar / soltar.
-		if Input.is_action_just_pressed("interact"):
-			# Si ya sostiene un objeto, lo suelta.
-			if grabbed_object:
-				grabbed_object = null
-			# Si no sostiene nada, revisa si el ShapeCast3D detecta algún objeto.
-			elif object_grabbed_shape.is_colliding():
-				var collided = object_grabbed_shape.get_collision_result()[0]["collider"]
-				print(collided)
-				# Verifica que el objeto colisionado sea de la clase 'ridgiBox' antes de agarrarlo.
-				if collided is ridgiBox:
-					if !grabbed_object:
-						try_grabbing(collided)
-
-		# Acción secundaria: lanzar el objeto agarrado.
-		elif Input.is_action_just_pressed("interact2"):
-			#se se agarro el objeto 
-			if grabbed_object:
-				# lanzalo
-				throw_object()
+	# Calcula el vector desde la posición actual del objeto hasta la posición global del ancla.
+	var to_anchor := grabbed_anchor.global_position - grabbed_object.global_position
+	# Asigna una velocidad lineal igual a 'to_anchor / delta' para que el RigidBody3D intente alcanzar
+	# el ancla en un paso físico respetando colisiones con otros cuerpos.
+	grabbed_object.linear_velocity = to_anchor / delta
+	# Atenúa la velocidad angular al 10% en cada paso para evitar que el objeto gire sin control.
+	grabbed_object.angular_velocity *= 0.1
 
 
-func try_grabbing(collided: RigidBody3D):
-	# Asigna el RigidBody3D detectado como el objeto en mano.
-	grabbed_object = collided
+# Función auxiliar privada que cambia qué cámara está activa en la escena.
+func _toggle_camera() -> void:
+	# Invierte el booleano 'use_third_person' (si era false pasa a true, y viceversa).
+	use_third_person = not use_third_person
+	# Activa o desactiva la cámara en tercera persona según el nuevo estado.
+	third_person_cam.current = use_third_person
+	# Activa o desactiva la cámara en primera persona (siempre opuesta a la de tercera persona).
+	first_person_cam.current = not use_third_person
 
 
-func throw_object():
-	# Aplica un impulso instantáneo hacia donde mira la cabeza (-head.global_basis.z es el frente en Godot 3D)
-	grabbed_object.apply_impulse(-head.global_basis.z * 5.0)
-	# y libera la referencia para soltar el objeto.
+# Función auxiliar privada que comprueba si el ShapeCast3D toca un objeto agarrable.
+func _try_grab_from_cast() -> void:
+	# Si el ShapeCast3D no está colisionando con nada, termina la función.
+	if not grab_cast.is_colliding():
+		return
+
+	# Obtiene el primer resultado de colisión y extrae el nodo colisionador ("collider").
+	var collider = grab_cast.get_collision_result()[0]["collider"]
+	# Verifica si el colisionador pertenece a la clase personalizada 'ridgiBox'.
+	if collider is ridgiBox:
+		# Si coincide el tipo, guarda la referencia en 'grabbed_object' para empezar a sostenerlo.
+		grabbed_object = collider
+
+
+# Función pública para soltar el objeto actual estableciendo la referencia en 'null'.
+func release_object() -> void:
+	# Limpia la referencia del objeto sostenido para detener el seguimiento físico.
+	grabbed_object = null
+
+
+# Función pública para lanzar el objeto sostenido hacia donde mira la cabeza.
+func throw_object() -> void:
+	# Aplica un impulso instantáneo en la dirección hacia adelante de 'head' (-head.global_basis.z)
+	# multiplicado por THROW_FORCE.
+	grabbed_object.apply_impulse(-head.global_basis.z * THROW_FORCE)
+	# Suelta el objeto poniendo 'grabbed_object' en 'null' tras lanzarlo.
 	grabbed_object = null
