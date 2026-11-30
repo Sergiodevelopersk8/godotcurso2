@@ -31,10 +31,15 @@ target_position = Vector3(0, 0, -2.5)
 collision_mask = 5
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Head" unique_id=1066884460]
-spring_length = 1.5
+transform = Transform3D(-0.9999858, 0, 0.005323059, 0, 1, 0, -0.005323059, 0, -0.9999858, 0, 0, 0)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Head/SpringArm3D" unique_id=1831338589]
+transform = Transform3D(-0.99998724, 0, -0.0053232787, 0, 1, 0, 0.0053232787, 0, -0.99998724, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_onrkg")
-radius = 0.005
+radius = 0.05
 
 [node name="grabbedanchor" type="Marker3D" parent="Head/SpringArm3D" unique_id=1255142601]
+transform = Transform3D(-0.99998724, 0, -0.0053232787, 0, 1, 0, 0.0053232787, 0, -0.99998724, 0, 0, 0)
+
+[node name="tercerapersona" type="Camera3D" parent="." unique_id=934025092]
+transform = Transform3D(1, 0, 0, 0, 0.9459105, 0.32442766, 0, -0.32442766, 0.9459105, 0, 4.172283, 5.6864605)

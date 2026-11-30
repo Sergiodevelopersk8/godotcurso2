@@ -3,12 +3,14 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var grabbedanchor: Marker3D = $Head/SpringArm3D/grabbedanchor
 @onready var object_grabbed_shape: ShapeCast3D = $Head/ObjectGrabbedShape
+@onready var tercerapersona: Camera3D = $tercerapersona
+@onready var first_person: Camera3D = $Head/Camera3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var MOUSE_SENS: float = 0.005
 var grabbed_object  : RigidBody3D =  null
-
+var is_camera = false
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -34,6 +36,17 @@ func move_player(delta):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	move_and_slide()
+	if grabbed_object:
+		grabbed_object.global_position = grabbedanchor.global_position
+	if Input.is_action_just_pressed("change_camera") and !is_camera:
+		tercerapersona.current  = true
+		first_person.current = false
+		is_camera = true
+	elif Input.is_action_just_pressed("change_camera") and is_camera:
+		tercerapersona.current  = false
+		first_person.current = true
+		is_camera = false
+	
 
 
 func _input(event: InputEvent):
@@ -57,9 +70,11 @@ func _input(event: InputEvent):
 				throw_object()
 	
 
-func try_grabbing(collided):
-	pass
+func try_grabbing(collided:RigidBody3D):
+	grabbed_object = collided
 
 
 func throw_object():
-	pass
+	grabbed_object.apply_impulse(Vector3(0.0,5.0,0.0))
+	grabbed_object = null
+	
