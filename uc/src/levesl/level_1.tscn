@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://hopqhuwe6443"]
+
+[ext_resource type="Material" uid="uid://qbybyiagt4ao" path="res://assets/environmental/materials/Concrete_One.tres" id="1_uyyla"]
+[ext_resource type="PackedScene" uid="uid://cciyeutqlll1s" path="res://assets/models/Player/Player.tscn" id="5_lckxe"]
+[ext_resource type="Texture2D" uid="uid://v27dtwrnd6q6" path="res://assets/textura/red_brick/textures/red_brick_diff_1k.jpg" id="11_0h81o"]
+[ext_resource type="Texture2D" uid="uid://1cg0ovbhtujj" path="res://assets/textura/corrugated_iron/textures/corrugated_iron_02_disp_1k.png" id="12_ndlcb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_x7eip"]
+
+[sub_resource type="Sky" id="Sky_swv2c"]
+sky_material = SubResource("ProceduralSkyMaterial_x7eip")
+
+[sub_resource type="Environment" id="Environment_e7fo4"]
+background_mode = 2
+sky = SubResource("Sky_swv2c")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7fo4"]
+albedo_texture = ExtResource("11_0h81o")
+albedo_texture_force_srgb = true
+uv1_scale = Vector3(-36.715, 2.91, 1)
+uv1_triplanar_sharpness = 1.0561517
+uv2_scale = Vector3(0.655, 0.655, 0.655)
+uv2_offset = Vector3(-0.435, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e7fo4"]
+lightmap_size_hint = Vector2i(45, 114)
+material = SubResource("StandardMaterial3D_e7fo4")
+size = Vector3(0.15820313, 6.7803955, 34.482136)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0h81o"]
+points = PackedVector3Array(-0.07910156, -3.3901978, -17.241068, 0.07910156, -3.3901978, -17.241068, -0.07910156, -3.3901978, 17.241068, -0.07910156, 3.3901978, -17.241068, 0.07910156, 3.3901978, -17.241068, 0.07910156, -3.3901978, 17.241068, -0.07910156, 3.3901978, 17.241068, 0.07910156, 3.3901978, 17.241068)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5nmcw"]
+albedo_texture = ExtResource("11_0h81o")
+albedo_texture_force_srgb = true
+uv1_scale = Vector3(12.215, 2.58, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_swv2c"]
+material = SubResource("StandardMaterial3D_5nmcw")
+size = Vector3(0.38232422, 6.602051, 19.862595)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ndlcb"]
+points = PackedVector3Array(-0.19116211, -3.3010254, -9.793259, 0.19116211, -3.3010254, -9.793259, -0.19116211, -3.3010254, 9.791342, -0.19116211, 3.3010259, -9.793259, 0.19116211, 3.3010259, -9.793259, 0.19116211, -3.3010254, 9.791342, -0.19116211, 3.3010259, 9.791342, 0.19116211, 3.3010259, 9.791342)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swv2c"]
+albedo_texture = ExtResource("12_ndlcb")
+uv1_scale = Vector3(2.67, 3.39, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e7fo4"]
+material = SubResource("StandardMaterial3D_swv2c")
+
+[node name="level_1" type="Node3D" unique_id=2091755154]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=826652567]
+environment = SubResource("Environment_e7fo4")
+
+[node name="floor" type="Node3D" parent="." unique_id=1333385280]
+
+[node name="floor" type="CSGBox3D" parent="floor" unique_id=971012973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17601013, -0.5300031, -2.5012512)
+size = Vector3(35.04239, 0.2783203, 20.63678)
+material = ExtResource("1_uyyla")
+
+[node name="Paredes" type="Node3D" parent="." unique_id=1295931359]
+
+[node name="pared1" type="MeshInstance3D" parent="Paredes" unique_id=1760342465]
+transform = Transform3D(0.0020021498, 0, 0.9999981, 0, 1, 0, -0.9999981, 0, 0.0020021498, 0.5564251, 2.7820148, -12.4154625)
+mesh = SubResource("BoxMesh_e7fo4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes/pared1" unique_id=647950024]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/pared1/StaticBody3D" unique_id=14542907]
+shape = SubResource("ConvexPolygonShape3D_0h81o")
+
+[node name="pared2" type="MeshInstance3D" parent="Paredes" unique_id=64475909]
+transform = Transform3D(0.0026565362, 0, 0.9999965, 0, 1, 0, -0.9999965, 0, 0.0026565362, 0.5564251, 3.11343, 7.6865025)
+mesh = SubResource("BoxMesh_e7fo4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes/pared2" unique_id=535138882]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/pared2/StaticBody3D" unique_id=454088299]
+shape = SubResource("ConvexPolygonShape3D_0h81o")
+
+[node name="pared3" type="MeshInstance3D" parent="Paredes" unique_id=966460692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.339731, 2.9780846, -2.3148918)
+mesh = SubResource("BoxMesh_swv2c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes/pared3" unique_id=261137593]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/pared3/StaticBody3D" unique_id=1164293458]
+shape = SubResource("ConvexPolygonShape3D_ndlcb")
+
+[node name="pared4" type="MeshInstance3D" parent="Paredes" unique_id=947520309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.557713, 2.9780846, -2.473199)
+mesh = SubResource("BoxMesh_swv2c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes/pared4" unique_id=1315997498]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/pared4/StaticBody3D" unique_id=211105040]
+shape = SubResource("ConvexPolygonShape3D_ndlcb")
+
+[node name="techos" type="Node3D" parent="." unique_id=1708138341]
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="techos" unique_id=583487096]
+transform = Transform3D(0.28110242, 121.393936, -0.21630186, -0.038280804, -6.0667553, -4.322006, -9.8292465, 3.4953208, 0.010646494, -16.635473, 9.92, -2.226211)
+mesh = SubResource("PlaneMesh_e7fo4")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="techos" unique_id=1136973162]
+transform = Transform3D(0.20699865, -121.41783, 0.21550706, -0.0382808, -6.0667553, -4.322006, 9.831086, 2.532893, -0.021366881, 17.538666, 9.92, -2.226211)
+mesh = SubResource("PlaneMesh_e7fo4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="techos" unique_id=325696094]
+transform = Transform3D(-18.272848, 0.0011096052, -0.07904281, -0.12801412, -0.61688656, 3.2147937, -0.17483002, 0.33572358, 5.9073925, 2.0552273, 9.363814, -6.7913938)
+mesh = SubResource("PlaneMesh_e7fo4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="techos" unique_id=929263167]
+transform = Transform3D(-18.272848, 0.0011096052, -0.07904281, 0.10396454, -0.56581867, -3.9843397, -0.19011715, -0.41606313, 5.41823, 1.7699137, 8.980355, 4.2976274)
+mesh = SubResource("PlaneMesh_e7fo4")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=787286326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5646484, 0)
+
+[node name="Player" parent="." unique_id=984031376 instance=ExtResource("5_lckxe")]

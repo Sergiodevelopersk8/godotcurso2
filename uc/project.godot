@@ -1,0 +1,111 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="uc_alfa"
+run/main_scene="uid://hopqhuwe6443"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+AudioStreamManager="*uid://ckqs2n1vtlcrs"
+GameManager="*uid://cexp4tep3f6v2"
+ManagerCamreaBob="*uid://dyv1x458kfws"
+NotaManager="*uid://ld7dwho5uv8x"
+NotaBase="*uid://bxsgdqbakaq5k"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://src/": "green"
+}
+
+[input]
+
+down={
+"deadzone": 0.2,
+"events": []
+}
+up={
+"deadzone": 0.2,
+"events": []
+}
+left={
+"deadzone": 0.2,
+"events": []
+}
+right={
+"deadzone": 0.2,
+"events": []
+}
+interact_dialogue={
+"deadzone": 0.2,
+"events": []
+}
+interact={
+"deadzone": 0.2,
+"events": []
+}
+cam_left={
+"deadzone": 0.2,
+"events": []
+}
+cam_right={
+"deadzone": 0.2,
+"events": []
+}
+cam_up={
+"deadzone": 0.2,
+"events": []
+}
+cam_down={
+"deadzone": 0.2,
+"events": []
+}
+action_crouch={
+"deadzone": 0.2,
+"events": []
+}
+see_mouse_click={
+"deadzone": 0.2,
+"events": []
+}
+drop={
+"deadzone": 0.2,
+"events": []
+}
+interact_object={
+"deadzone": 0.2,
+"events": []
+}
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="ridgi"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

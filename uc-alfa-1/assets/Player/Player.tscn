@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cciyeutqlll1s"]
+
+[ext_resource type="Script" uid="uid://bls7fsnd263y2" path="res://src/ENTITIES/state_machine.gd" id="1_xddmd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e7fo4"]
+radius = 0.25
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6befo"]
+radius = 0.25
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2a86y"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6befo"]
+albedo_color = Color(0.91056144, 0, 0.034011886, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=984031376]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1185291976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8933518, 0)
+shape = SubResource("CapsuleShape3D_e7fo4")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=77197859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8933518, 0)
+mesh = SubResource("CapsuleMesh_6befo")
+metadata/_edit_group_ = true
+
+[node name="head" type="Node3D" parent="." unique_id=1088398373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=570345617]
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="head" unique_id=1471404783]
+transform = Transform3D(1, 0, 0, 0, 0.9258248, -0.3779529, 0, 0.3779529, 0.9258248, 0, 0.017900586, 0)
+shape = SubResource("SphereShape3D_2a86y")
+target_position = Vector3(0, -1, -2.5)
+collision_mask = 5
+
+[node name="SpringArm3D" type="SpringArm3D" parent="head" unique_id=395981372]
+transform = Transform3D(-0.9999863, 0, 0.0052360375, 0, 1, 0, -0.0052360375, 0, -0.9999863, 0, 0, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="head/SpringArm3D" unique_id=742337710]
+transform = Transform3D(-0.9999863, 0, -0.0052360375, 0, 1, 0, 0.0052360375, 0, -0.9999863, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_6befo")
+radius = 0.05
+
+[node name="Marker3D" type="Marker3D" parent="head/SpringArm3D" unique_id=1921299437]
+
+[node name="StateMachine" type="Node" parent="." unique_id=829148665]
+script = ExtResource("1_xddmd")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1901826673]
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1475331168]
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=807978239]
+
+[node name="Crounch" type="Node" parent="StateMachine" unique_id=1376532434]
+
+[node name="Air" type="Node" parent="StateMachine" unique_id=97785490]
