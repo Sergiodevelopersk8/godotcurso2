@@ -47,13 +47,13 @@ var direction := Vector3()
 
 #--------- VARIABLES DE VELOCIDADES, GRAVEDAD Y MOVIMIENTO_DE_CAMARA  -------------
 # velocidad normal de caminata 
-var speed := 3
+@export var speed := 10.2
 
 # velocidad de correr 
-var run_speed := 6.0
+@export var run_speed := 11.4
 
 # aceleracion 
-var accel := 5
+var accel := 6.5
 
 
 #--------- VARIABLES DE VELOCIDADES, GRAVEDAD Y MOVIMIENTO_DE_CAMARA -----------
@@ -69,9 +69,9 @@ var controller_sensitivity = .05 #sensibilidad del control
 # Crea cam_Bob_Speed e inicializa su valor con 5.
 var cam_Bob_Speed := 5 #que tan rapido se mueve la camara
 # Crea cam_Bob_Up_Down e inicializa su valor con 1.
-var cam_Bob_Up_Down := 1 #cuanto se mueve de arriba y abajo
+var cam_Bob_Up_Down := 0.08 #cuanto se mueve de arriba y abajo
 # Crea _delta e inicializa su valor con 0.
-var _delta = 0
+var _delta : float = 0
 # Crea distance_foot_step e inicializa su valor con 0.0.
 var distance_foot_step = 0.0
 # Crea play_foot_step e inicializa su valor con 1.
@@ -99,10 +99,10 @@ func _process(delta: float) -> void:
 	rotate_camera_joystick(delta)
 		
 	# Comprueba direction == Vector3.ZERO; ejecuta el bloque indentado solo cuando la condicion sea verdadera.
-	if direction == Vector3.ZERO:
-		# Guarda en camera_3d.position el resultado de camera_3d.position.lerp(origCamPos, delta * 5).
-		camera_3d.position = camera_3d.position.lerp(origCamPos, delta * 5)
-		
+	#if direction == Vector3.ZERO:
+	#	# Guarda en camera_3d.position el resultado de camera_3d.position.lerp(origCamPos, delta * 5).
+	#	camera_3d.position = camera_3d.position.lerp(origCamPos, delta * 5)
+	
 	# Llama al metodo see_mouse para realizar esta accion en este punto.
 	see_mouse()
 
@@ -128,8 +128,8 @@ func _input(event: InputEvent) -> void:
 
 # Lee la entrada del jugador y calcula la direcci?n del movimiento.
 func process_input(delta: float) -> Vector3:
-	# Le pasamos 'self' (el jugador) y 'delta' (el delta frame real) al Manager
-	ManagerCamreaBob.camera_bob(self, delta)
+	
+	
 	
 	# Guarda en direction el resultado de Vector3.ZERO.
 	direction = Vector3.ZERO
@@ -147,6 +147,9 @@ func process_input(delta: float) -> Vector3:
 
 	# Guarda en direction el resultado de Vector3(side_input, 0, forward_input).rotated(Vector3.UP, h_rot).normalized().
 	direction = Vector3(side_input, 0, forward_input).rotated(Vector3.UP, h_rot).normalized()
+	
+	# Le pasamos 'self' (el jugador) y 'delta' (el delta frame real) al Manager
+	ManagerCamreaBob.camera_bob(self, delta)
 	# Termina el metodo y devuelve direction a quien lo llamo.
 	return direction
 

@@ -17,7 +17,11 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-ManagerCamreaBob="*uid://clmuoidtwasjk"
+ManagerCamreaBob="*uid://dyv1x458kfws"
+AudioStreamManager="*uid://ckqs2n1vtlcrs"
+NotaManager="*uid://ld7dwho5uv8x"
+NotaBase="*uid://dqwq4t2s4mgsj"
+GameManager="*uid://cexp4tep3f6v2"
 
 [display]
 

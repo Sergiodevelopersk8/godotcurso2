@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://dwk144umc2hgq"]
 
+[ext_resource type="Material" uid="uid://qbybyiagt4ao" path="res://assets/environmental/materials/Concrete_One.tres" id="1_oh7bq"]
 [ext_resource type="PackedScene" uid="uid://cciyeutqlll1s" path="res://assets/Player/Player.tscn" id="2_oh7bq"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kac54"]
-albedo_color = Color(0.5803922, 0.89411765, 0, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oh7bq"]
 sky_top_color = Color(0.93238467, 0.9453165, 0.96271545, 1)
@@ -24,7 +22,7 @@ ambient_light_color = Color(0.98234254, 0.9823423, 0.9823424, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30212402, -0.3774414, 1.8128204)
 use_collision = true
 size = Vector3(22.124756, 0.24511719, 22.088104)
-material = SubResource("StandardMaterial3D_kac54")
+material = ExtResource("1_oh7bq")
 
 [node name="sky" type="WorldEnvironment" parent="." unique_id=366268312]
 environment = SubResource("Environment_mtugm")

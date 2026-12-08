@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bxsgdqbakaq5k"]
+
+[ext_resource type="Script" uid="uid://dqwq4t2s4mgsj" path="res://src/MANAGER/nota_base.gd" id="1_82cxs"]
+
+[node name="nota_base" type="Area3D" unique_id=1996715622 groups=["Interacts"]]
+script = ExtResource("1_82cxs")
+metadata/_edit_group_ = true
