@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://cciyeutqlll1s"]
 
+[ext_resource type="Script" uid="uid://bwt00gkutu510" path="res://assets/Player/player.gd" id="1_537vi"]
 [ext_resource type="Script" uid="uid://bls7fsnd263y2" path="res://src/ENTITIES/state_machine.gd" id="1_xddmd"]
+[ext_resource type="Script" uid="uid://dwn73a5yi4u6y" path="res://assets/Player/ray_interact.gd" id="2_c58d1"]
+[ext_resource type="Script" uid="uid://b66n103hsf0nu" path="res://src/ENTITIES/PLAYER/STATES/Idle.gd" id="4_pbekg"]
+[ext_resource type="Script" uid="uid://crb8swrus7ang" path="res://src/ENTITIES/PLAYER/STATES/walk.gd" id="5_2w38r"]
+[ext_resource type="Script" uid="uid://brejbhtocv6os" path="res://src/ENTITIES/PLAYER/STATES/run.gd" id="6_2w38r"]
+[ext_resource type="Script" uid="uid://ddcmgh6cmkese" path="res://assets/Player/footstep_sound.gd" id="7_ixpbm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e7fo4"]
 radius = 0.25
@@ -18,6 +24,7 @@ albedo_color = Color(0.91056144, 0, 0.034011886, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=984031376]
 collision_layer = 2
+script = ExtResource("1_537vi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1185291976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8933518, 0)
@@ -26,6 +33,7 @@ metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=77197859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8933518, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_6befo")
 metadata/_edit_group_ = true
 
@@ -33,6 +41,9 @@ metadata/_edit_group_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=570345617]
+
+[node name="RayInteract" type="RayCast3D" parent="head/Camera3D" unique_id=332168216]
+script = ExtResource("2_c58d1")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="head" unique_id=1471404783]
 transform = Transform3D(1, 0, 0, 0, 0.9258248, -0.3779529, 0, 0.3779529, 0.9258248, 0, 0.017900586, 0)
@@ -48,18 +59,24 @@ transform = Transform3D(-0.9999863, 0, -0.0052360375, 0, 1, 0, 0.0052360375, 0, 
 material_override = SubResource("StandardMaterial3D_6befo")
 radius = 0.05
 
-[node name="Marker3D" type="Marker3D" parent="head/SpringArm3D" unique_id=1921299437]
+[node name="Hand" type="Marker3D" parent="head/SpringArm3D" unique_id=1921299437]
 
 [node name="StateMachine" type="Node" parent="." unique_id=829148665]
 script = ExtResource("1_xddmd")
 initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1901826673]
+script = ExtResource("4_pbekg")
 
 [node name="Walk" type="Node" parent="StateMachine" unique_id=1475331168]
+script = ExtResource("5_2w38r")
 
 [node name="Run" type="Node" parent="StateMachine" unique_id=807978239]
+script = ExtResource("6_2w38r")
 
 [node name="Crounch" type="Node" parent="StateMachine" unique_id=1376532434]
 
 [node name="Air" type="Node" parent="StateMachine" unique_id=97785490]
+
+[node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=527619270]
+script = ExtResource("7_ixpbm")
