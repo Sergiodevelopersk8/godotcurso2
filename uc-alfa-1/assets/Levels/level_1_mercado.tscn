@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwk144umc2hgq"]
 
-[ext_resource type="Material" uid="uid://qbybyiagt4ao" path="res://assets/environmental/materials/Concrete_One.tres" id="1_oh7bq"]
+[ext_resource type="Material" uid="uid://qbybyiagt4ao" path="res://assets/materials/Concrete_One.tres" id="1_oh7bq"]
+[ext_resource type="PackedScene" uid="uid://df0an2hx6fjjg" path="res://src/ENTITIES/INTERACTABLES/objects/ridgi_box.tscn" id="2_fh5ds"]
 [ext_resource type="PackedScene" uid="uid://cciyeutqlll1s" path="res://assets/Player/Player.tscn" id="2_oh7bq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oh7bq"]
@@ -23,6 +24,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30212402, -0.3774414, 1.812
 use_collision = true
 size = Vector3(22.124756, 0.24511719, 22.088104)
 material = ExtResource("1_oh7bq")
+
+[node name="RidgiBox" parent="floor" unique_id=51296275 instance=ExtResource("2_fh5ds")]
+transform = Transform3D(0.265, 0, 0, 0, 0.2648484, 0.008962166, 0, -0.008962166, 0.2648484, 2.5815828, 0.80266595, 0)
+
+[node name="RidgiBox2" parent="floor" unique_id=1042512080 instance=ExtResource("2_fh5ds")]
+transform = Transform3D(0.265, 0, 0, 0, 0.2648484, 0.008962166, 0, -0.008962166, 0.2648484, 2.5815828, 1.8261794, 0)
+
+[node name="RidgiBox3" parent="floor" unique_id=264659022 instance=ExtResource("2_fh5ds")]
+transform = Transform3D(0.265, 0, 0, 0, 0.2648484, 0.008962166, 0, -0.008962166, 0.2648484, 2.5815828, 2.709755, 0)
 
 [node name="sky" type="WorldEnvironment" parent="." unique_id=366268312]
 environment = SubResource("Environment_mtugm")

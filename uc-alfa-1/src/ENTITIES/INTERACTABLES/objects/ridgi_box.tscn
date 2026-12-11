@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://df0an2hx6fjjg"]
+
+[ext_resource type="Script" uid="uid://tame0vdyhrxb" path="res://src/ENTITIES/INTERACTABLES/ridgi_box.gd" id="1_a2nq0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ixpbm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jovee"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jovee"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a2nq0"]
+material = SubResource("StandardMaterial3D_jovee")
+
+[node name="RidgiBox" type="RigidBody3D" unique_id=51296275]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_ixpbm")
+script = ExtResource("1_a2nq0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=824360749]
+shape = SubResource("BoxShape3D_jovee")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=744360211]
+mesh = SubResource("BoxMesh_a2nq0")

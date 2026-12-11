@@ -22,9 +22,11 @@ radius = 0.1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6befo"]
 albedo_color = Color(0.91056144, 0, 0.034011886, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=984031376]
+[node name="Player" type="CharacterBody3D" unique_id=984031376 node_paths=PackedStringArray("fp_camera", "debug_camera")]
 collision_layer = 2
 script = ExtResource("1_537vi")
+fp_camera = NodePath("head/Camera3D")
+debug_camera = NodePath("Camera3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1185291976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8933518, 0)
@@ -33,7 +35,6 @@ metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=77197859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8933518, 0)
-visible = false
 mesh = SubResource("CapsuleMesh_6befo")
 metadata/_edit_group_ = true
 
@@ -53,7 +54,6 @@ collision_mask = 5
 
 [node name="SpringArm3D" type="SpringArm3D" parent="head" unique_id=395981372]
 transform = Transform3D(-0.9999863, 0, 0.0052360375, 0, 1, 0, -0.0052360375, 0, -0.9999863, 0, 0, 0)
-visible = false
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="head/SpringArm3D" unique_id=742337710]
 transform = Transform3D(-0.9999863, 0, -0.0052360375, 0, 1, 0, 0.0052360375, 0, -0.9999863, 0, 0, 0)
@@ -91,3 +91,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 0.49751693, 0.00521951
 
 [node name="RaycastCrouch" type="RayCast3D" parent="Raycasts" unique_id=1729388425]
 transform = Transform3D(-0.99853665, -0.0540788, 0, 0.0540788, -0.99853665, 0, 0, 0, 1, 0, 1.1179167, 0.0057272613)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1378446328]
+transform = Transform3D(-0.15732273, -0.36523223, 0.9175266, -0.02248737, 0.93018043, 0.3664134, -0.9872912, 0.037012402, -0.15455163, 2.0978386, 1.9020164, -0.28493333)

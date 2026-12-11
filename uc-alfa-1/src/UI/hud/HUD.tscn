@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://detlr40ca7k4q"]
 
-[ext_resource type="Texture2D" uid="uid://cs2pcwflpxxib" path="res://src/ui/hud/point_view/crosshair.png" id="1_3hlc3"]
-[ext_resource type="Script" uid="uid://dq25fq6kvam2j" path="res://src/ui/hud/HUD.gd" id="1_px1xl"]
+[ext_resource type="Texture2D" uid="uid://cs2pcwflpxxib" path="res://src/UI/point_view/crosshair.png" id="1_3hlc3"]
+[ext_resource type="Script" uid="uid://dq25fq6kvam2j" path="res://src/UI/hud/HUD.gd" id="1_px1xl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_px1xl"]
 font_color = Color(0.11372549, 0.21960784, 1, 1)

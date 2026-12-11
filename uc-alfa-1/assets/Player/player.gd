@@ -5,7 +5,7 @@ class_name Player
 #--------- ONREADY CABEZA -------------
 @onready var head: Node3D = $head
 @onready var camera_3d: Camera3D = $head/Camera3D
-@onready var shape_cast_3d: ShapeCast3D = $head/ShapeCast3D
+@onready var grab_cast: ShapeCast3D = $head/ShapeCast3D
 @onready var spring_arm_3d: SpringArm3D = $head/SpringArm3D
 
 #--------- ONREADY State Machine -------------
@@ -25,6 +25,7 @@ class_name Player
 # Expone debug_camera en el Inspector para configurarlo desde la escena.
 @export var debug_camera: Camera3D
 
+@onready var hand: Marker3D = $head/SpringArm3D/Hand
 
 
 
@@ -44,18 +45,25 @@ var friction := 20
 # crea direction e inicializa su valor con el vector 3
 var direction := Vector3()
 
+# Qué tan firme/rápido sigue la caja al marcador 'hand'.
+@export var grab_follow_speed := 10.0
+
+# Velocidad máxima permitida para evitar tirones o rebotes bruscos.
+@export var max_grab_speed := 14.0
+
+
 
 #--------- VARIABLES DE VELOCIDADES, GRAVEDAD Y MOVIMIENTO_DE_CAMARA  -------------
 # velocidad normal de caminata 
-@export var speed := 10.2
+@export var speed := 10.455
 
 # velocidad de correr 
-@export var run_speed := 11.4
+@export var run_speed := 11.8
 
 # aceleracion 
 var accel := 6.5
 
-
+var grabbed_object: RigidBody3D = null
 #--------- VARIABLES DE VELOCIDADES, GRAVEDAD Y MOVIMIENTO_DE_CAMARA -----------
 var jump_Force = 20
 # Crea ACCEL_AIR e inicializa su valor con 5.
@@ -79,6 +87,11 @@ var play_foot_step := 1
 
 var held_object: Node = null
 
+var change_camera:= false
+
+
+
+
 
 
 #--------- SEÑALES -----------
@@ -93,20 +106,18 @@ signal interactable_focused(description: String)
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
-# Actualiza la l?gica del frame actual.
 func _process(delta: float) -> void:
-	# Llama la función directamente sin depender de move_and_rotate_player
+	# La rotación de cámara por joystick y el cursor siguen en _process.
 	rotate_camera_joystick(delta)
-		
-	# Comprueba direction == Vector3.ZERO; ejecuta el bloque indentado solo cuando la condicion sea verdadera.
-	#if direction == Vector3.ZERO:
-	#	# Guarda en camera_3d.position el resultado de camera_3d.position.lerp(origCamPos, delta * 5).
-	#	camera_3d.position = camera_3d.position.lerp(origCamPos, delta * 5)
-	
-	# Llama al metodo see_mouse para realizar esta accion en este punto.
 	see_mouse()
+	vista_camara()
 
-# Fragmento de Player.gd corregido en _input
+
+func _physics_process(delta: float) -> void:
+	# Si hay un objeto agarrado, se guía en el ciclo de física (paso fijo).
+	_update_grabbed_object(delta)
+
+
 
 # Lee eventos del teclado y del rat?n para responder a acciones del jugador.
 func _input(event: InputEvent) -> void:
@@ -121,6 +132,15 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and can_rotate:
 		# Llama al metodo rotate_camera para realizar esta accion en este punto.
 		rotate_camera(event)
+	if Input.is_action_just_pressed("interact"):
+		# Si ya se está sosteniendo un objeto...
+		if grabbed_object:
+			# ...lo suelta limpiando la referencia.
+			release_object()
+		# Si no se sostiene ningún objeto...
+		else:
+			# ...intenta detectar y agarrar un objeto válido desde el ShapeCast3D.
+			_try_grab_from_cast()
 
 	# Comprueba Input.is_action_just_pressed("tree_person"); ejecuta el bloque indentado solo cuando la condicion sea verdadera.
 	# Comprueba Input.is_action_just_pressed("first_person"); ejecuta el bloque indentado solo cuando la condicion sea verdadera.
@@ -137,6 +157,7 @@ func process_input(delta: float) -> Vector3:
 	if state_machine and state_machine.current_state and not state_machine.current_state.can_move:
 		# Termina el metodo y devuelve direction a quien lo llamo.
 		return direction
+
 
 	# Crea h_rot e inicializa su valor con global_transform.basis.get_euler().y.
 	var h_rot = global_transform.basis.get_euler().y
@@ -156,14 +177,24 @@ func process_input(delta: float) -> Vector3:
 #--------- FUNCIONES PROPIAS -----------
 
 
+func vista_camara():
+	if  Input.is_action_just_pressed("toggle_camera") and !change_camera  :
+		fp_camera.current = true
+		debug_camera.current = false
+		change_camera = true
+	if  Input.is_action_just_pressed("toggle_camera") and change_camera  :
+		fp_camera.current = false
+		debug_camera.current = true
+		change_camera = false
+
 # Rota la camara siguiendo el movimiento del rat?n.
 func rotate_camera(event: InputEventMouseMotion) -> void:
 	# Llama al metodo rotate_y para realizar esta accion en este punto.
 	rotate_y(deg_to_rad(-event.relative.x * mouse_sens))
 	# Llama al metodo camera_3d.rotate_x para realizar esta accion en este punto.
-	camera_3d.rotate_x(deg_to_rad(-event.relative.y * mouse_sens))
+	head.rotate_x(deg_to_rad(-event.relative.y * mouse_sens))
 	# Guarda en camera_3d.rotation.x el resultado de clamp(camera_3d.rotation.x, deg_to_rad(-89), deg_to_rad(89)).
-	camera_3d.rotation.x = clamp(camera_3d.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 
 
 # Fragmento para rotate_camera_joystick en Player.gd
@@ -201,3 +232,56 @@ func see_mouse():
 		print("veo el mouse")
 		# Llama al metodo Input.set_mouse_mode para realizar esta accion en este punto.
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+
+
+
+func _try_grab_from_cast() -> void:
+	# Si el ShapeCast3D no está colisionando con nada, termina la función.
+	if not grab_cast.is_colliding():
+		return
+
+	# Obtiene el primer resultado de colisión y extrae el nodo colisionador ("collider").
+	var collider = grab_cast.get_collision_result()[0]["collider"]
+	# Verifica si el colisionador pertenece a la clase personalizada 'ridgiBox'.
+	if collider is ridgiBox:
+		# Si ya teníamos uno agarrado, limpiamos su excepción primero.
+		if grabbed_object:
+			release_object()
+
+		grabbed_object = collider
+		# Evita que la caja sostenida empuje al jugador al colisionar con su cuerpo.
+		grabbed_object.add_collision_exception_with(self)
+
+
+# Función pública para soltar el objeto actual estableciendo la referencia en 'null'.
+func release_object() -> void:
+	# Si había un objeto agarrado, restauramos la colisión normal con el jugador.
+	if grabbed_object and is_instance_valid(grabbed_object):
+		grabbed_object.remove_collision_exception_with(self)
+
+	# Limpia la referencia del objeto sostenido para detener el seguimiento físico.
+	grabbed_object = null
+
+
+
+# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'grabbed_anchor'.
+# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'grabbed_anchor'.
+# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'hand'.
+func _update_grabbed_object(delta: float) -> void:
+	# Si no hay ningún objeto agarrado o ya no es válido, sale temprano.
+	if not grabbed_object or not is_instance_valid(grabbed_object):
+		grabbed_object = null
+		return
+
+	# Evita división entre cero si delta fuera 0 en algún frame raro.
+	if delta <= 0.0:
+		return
+
+	# Calcula el vector desde la posición actual del objeto hasta la posición global del ancla.
+	var to_anchor := hand.global_position - grabbed_object.global_position
+	# Asigna velocidad lineal para llevar el RigidBody3D hacia 'hand' en el paso físico.
+	grabbed_object.linear_velocity = to_anchor / delta
+	# Atenúa la velocidad angular al 10% en cada paso para evitar giros sin control.
+	grabbed_object.angular_velocity *= 0.1
