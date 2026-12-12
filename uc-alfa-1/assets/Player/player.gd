@@ -18,7 +18,8 @@ class_name Player
 # Obtiene la referencia footstep_sound cuando el nodo ya esta listo.
 @onready var footstep_sound: AudioStreamPlayer = $FootstepSound
 # Obtiene la referencia ray_cast_interactuar cuando el nodo ya esta listo.
-@onready var ray_interact: Interactor3D = $head/Camera3D/RayInteract
+@onready var ray_cast_interactuar: Interactor3D = $head/Camera3D/RayCastInteractuar
+
 
 # Expone fp_camera en el Inspector para configurarlo desde la escena.
 @export var fp_camera: Camera3D

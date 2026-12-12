@@ -57,7 +57,7 @@ uv1_scale = Vector3(2.67, 3.39, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_e7fo4"]
 material = SubResource("StandardMaterial3D_swv2c")
 
-[node name="level_1" type="Node3D" unique_id=2091755154]
+[node name="memela" type="Node3D" unique_id=2091755154]
 
 [node name="Background" type="Node3D" parent="." unique_id=1295549066]
 

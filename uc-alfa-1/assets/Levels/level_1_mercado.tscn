@@ -39,3 +39,5 @@ environment = SubResource("Environment_mtugm")
 
 [node name="Player" parent="." unique_id=984031376 instance=ExtResource("2_oh7bq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24823463, 0)
+
+[editable path="Player"]

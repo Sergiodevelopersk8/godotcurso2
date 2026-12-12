@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df0an2hx6fjjg"]
 
 [ext_resource type="Script" uid="uid://tame0vdyhrxb" path="res://src/ENTITIES/INTERACTABLES/ridgi_box.gd" id="1_a2nq0"]
+[ext_resource type="PackedScene" uid="uid://d3bgbf8da357e" path="res://src/ENTITIES/INTERACTABLES/interact.tscn" id="2_jovee"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ixpbm"]
 
@@ -21,3 +22,6 @@ shape = SubResource("BoxShape3D_jovee")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=744360211]
 mesh = SubResource("BoxMesh_a2nq0")
+
+[node name="Interact" parent="." unique_id=837258168 instance=ExtResource("2_jovee")]
+script = null

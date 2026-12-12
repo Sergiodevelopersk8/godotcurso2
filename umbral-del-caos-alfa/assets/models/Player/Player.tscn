@@ -20,7 +20,7 @@ albedo_color = Color(0.9999998, 0.32170892, 0.99285287, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6befo"]
 material = SubResource("StandardMaterial3D_xb7us")
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1901970933 node_paths=PackedStringArray("fp_camera", "debug_camera") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1901970933 node_paths=PackedStringArray("fp_camera", "debug_camera") groups=["Player"]]
 process_mode = 3
 collision_layer = 8
 collision_mask = 23

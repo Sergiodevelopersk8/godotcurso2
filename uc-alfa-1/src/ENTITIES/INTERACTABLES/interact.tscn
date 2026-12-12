@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3bgbf8da357e"]
+
+[ext_resource type="Script" uid="uid://b67ndqeaghcak" path="res://src/ENTITIES/INTERACTABLES/interact.gd" id="1_kai5s"]
+
+[node name="Interact" type="Area3D" unique_id=837258168]
+script = ExtResource("1_kai5s")

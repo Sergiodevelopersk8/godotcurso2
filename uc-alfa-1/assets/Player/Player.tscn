@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://crb8swrus7ang" path="res://src/ENTITIES/PLAYER/STATES/walk.gd" id="5_2w38r"]
 [ext_resource type="Script" uid="uid://brejbhtocv6os" path="res://src/ENTITIES/PLAYER/STATES/run.gd" id="6_2w38r"]
 [ext_resource type="Script" uid="uid://ddcmgh6cmkese" path="res://assets/Player/footstep_sound.gd" id="7_ixpbm"]
+[ext_resource type="PackedScene" uid="uid://detlr40ca7k4q" path="res://src/UI/hud/HUD.tscn" id="8_1b4fv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e7fo4"]
 radius = 0.25
@@ -22,7 +23,7 @@ radius = 0.1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6befo"]
 albedo_color = Color(0.91056144, 0, 0.034011886, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=984031376 node_paths=PackedStringArray("fp_camera", "debug_camera")]
+[node name="Player" type="CharacterBody3D" unique_id=984031376 node_paths=PackedStringArray("fp_camera", "debug_camera") groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_537vi")
 fp_camera = NodePath("head/Camera3D")
@@ -43,8 +44,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=570345617]
 
-[node name="RayInteract" type="RayCast3D" parent="head/Camera3D" unique_id=332168216]
+[node name="RayCastInteractuar" type="RayCast3D" parent="head/Camera3D" unique_id=332168216 node_paths=PackedStringArray("player", "hand")]
+transform = Transform3D(1, 0, 0, 0, 0.031738628, -0.9994962, 0, 0.9994962, 0.031738628, 0, -0.018000007, -0.18927634)
+collision_mask = 52
 script = ExtResource("2_c58d1")
+player = NodePath("../../..")
+hand = NodePath("../../SpringArm3D/Hand")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="head" unique_id=1471404783]
 transform = Transform3D(1, 0, 0, 0, 0.9258248, -0.3779529, 0, 0.3779529, 0.9258248, 0, 0.017900586, 0)
@@ -57,6 +62,7 @@ transform = Transform3D(-0.9999863, 0, 0.0052360375, 0, 1, 0, -0.0052360375, 0, 
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="head/SpringArm3D" unique_id=742337710]
 transform = Transform3D(-0.9999863, 0, -0.0052360375, 0, 1, 0, 0.0052360375, 0, -0.9999863, 0, 0, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_6befo")
 radius = 0.05
 
@@ -94,3 +100,6 @@ transform = Transform3D(-0.99853665, -0.0540788, 0, 0.0540788, -0.99853665, 0, 0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1378446328]
 transform = Transform3D(-0.15732273, -0.36523223, 0.9175266, -0.02248737, 0.93018043, 0.3664134, -0.9872912, 0.037012402, -0.15455163, 2.0978386, 1.9020164, -0.28493333)
+
+[node name="Hud" parent="." unique_id=1935245061 node_paths=PackedStringArray("player") instance=ExtResource("8_1b4fv")]
+player = NodePath("..")

@@ -35,6 +35,10 @@ folder_colors={
 "res://src/": "green"
 }
 
+[global_group]
+
+Player=""
+
 [input]
 
 interact={
@@ -331,6 +335,18 @@ toggle_camera={
 "script": null
 )]
 }
+drop={
+"deadzone": 0.2,
+"events": []
+}
+interact_dialogue={
+"deadzone": 0.2,
+"events": []
+}
+interact_object={
+"deadzone": 0.2,
+"events": []
+}
 
 [layer_names]
 
@@ -338,6 +354,9 @@ toggle_camera={
 3d_physics/layer_2="player"
 3d_physics/layer_3="ridgi"
 3d_physics/layer_4="interact"
+3d_physics/layer_5="objects"
+3d_physics/layer_6="npcInteract"
+3d_physics/layer_7="npcs"
 
 [physics]
 
