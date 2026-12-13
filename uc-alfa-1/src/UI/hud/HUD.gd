@@ -34,8 +34,10 @@ func _setup_connections() -> void:
 
 	# Comprueba player and player.ray_cast_interactuar; ejecuta el bloque indentado solo cuando la condicion sea verdadera.
 	if player and player.ray_cast_interactuar:
+		print("entro al if de player and player.ray_cast_interactuar: ")
 		# Conectamos la señal de forma segura
 		if not player.ray_cast_interactuar.interactable_focused.is_connected(_on_interactable_focused):
+			print("entro al if de  not player.ray_cast_interactuar.interactable_focused.is_connected(_on_interactable_focused): ")
 			# Llama al metodo player.ray_cast_interactuar.interactable_focused.connect para realizar esta accion en este punto.
 			player.ray_cast_interactuar.interactable_focused.connect(_on_interactable_focused)
 	# Ejecuta la alternativa cuando ninguna condicion anterior se cumplio.

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tame0vdyhrxb" path="res://src/ENTITIES/INTERACTABLES/ridgi_box.gd" id="1_a2nq0"]
 [ext_resource type="PackedScene" uid="uid://d3bgbf8da357e" path="res://src/ENTITIES/INTERACTABLES/interact.tscn" id="2_jovee"]
+[ext_resource type="Script" uid="uid://d01yiusbl73a3" path="res://src/ENTITIES/INTERACTABLES/interact_ridgi.gd" id="3_nh005"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ixpbm"]
 
@@ -13,7 +14,8 @@
 material = SubResource("StandardMaterial3D_jovee")
 
 [node name="RidgiBox" type="RigidBody3D" unique_id=51296275]
-collision_layer = 4
+collision_layer = 20
+collision_mask = 7
 physics_material_override = SubResource("PhysicsMaterial_ixpbm")
 script = ExtResource("1_a2nq0")
 
@@ -24,4 +26,7 @@ shape = SubResource("BoxShape3D_jovee")
 mesh = SubResource("BoxMesh_a2nq0")
 
 [node name="Interact" parent="." unique_id=837258168 instance=ExtResource("2_jovee")]
-script = null
+collision_layer = 16
+collision_mask = 67
+script = ExtResource("3_nh005")
+id = "Cubo"

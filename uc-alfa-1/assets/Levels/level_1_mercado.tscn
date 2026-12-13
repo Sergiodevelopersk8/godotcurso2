@@ -25,19 +25,14 @@ use_collision = true
 size = Vector3(22.124756, 0.24511719, 22.088104)
 material = ExtResource("1_oh7bq")
 
-[node name="RidgiBox" parent="floor" unique_id=51296275 instance=ExtResource("2_fh5ds")]
-transform = Transform3D(0.265, 0, 0, 0, 0.2648484, 0.008962166, 0, -0.008962166, 0.2648484, 2.5815828, 0.80266595, 0)
-
-[node name="RidgiBox2" parent="floor" unique_id=1042512080 instance=ExtResource("2_fh5ds")]
-transform = Transform3D(0.265, 0, 0, 0, 0.2648484, 0.008962166, 0, -0.008962166, 0.2648484, 2.5815828, 1.8261794, 0)
-
-[node name="RidgiBox3" parent="floor" unique_id=264659022 instance=ExtResource("2_fh5ds")]
-transform = Transform3D(0.265, 0, 0, 0, 0.2648484, 0.008962166, 0, -0.008962166, 0.2648484, 2.5815828, 2.709755, 0)
-
 [node name="sky" type="WorldEnvironment" parent="." unique_id=366268312]
 environment = SubResource("Environment_mtugm")
 
 [node name="Player" parent="." unique_id=984031376 instance=ExtResource("2_oh7bq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24823463, 0)
+
+[node name="RidgiBox" parent="." unique_id=51296275 instance=ExtResource("2_fh5ds")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0.27011716, -2.2616174)
+collision_mask = 7
 
 [editable path="Player"]

@@ -25,18 +25,31 @@ offset_bottom = 24.0
 metadata/_edit_use_anchors_ = true
 
 [node name="description_label" type="Label" parent="GUIPlayer" unique_id=2066966419]
-offset_left = 460.0
-offset_top = 325.0
-offset_right = 631.0
-offset_bottom = 348.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = 27.0
+offset_right = 86.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "asasasasa"
 label_settings = SubResource("LabelSettings_px1xl")
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="GUIPlayer" unique_id=1841860531]
-offset_left = 514.0
-offset_top = 278.0
-offset_right = 554.0
-offset_bottom = 318.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_3hlc3")
-metadata/_edit_use_anchors_ = true
