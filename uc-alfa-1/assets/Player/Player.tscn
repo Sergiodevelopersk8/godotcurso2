@@ -47,6 +47,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 [node name="RayCastInteractuar" type="RayCast3D" parent="head/Camera3D" unique_id=332168216 node_paths=PackedStringArray("player", "hand")]
 transform = Transform3D(1, 0, 0, 0, 0.031738628, -0.9994962, 0, 0.9994962, 0.031738628, 0, -0.018000007, -0.18927634)
 collision_mask = 52
+collide_with_areas = true
 script = ExtResource("2_c58d1")
 player = NodePath("../../..")
 hand = NodePath("../../SpringArm3D/Hand")

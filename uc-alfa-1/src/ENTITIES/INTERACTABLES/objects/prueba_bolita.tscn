@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://uyuy2flpr72b"]
+
+[ext_resource type="PackedScene" uid="uid://d3bgbf8da357e" path="res://src/ENTITIES/INTERACTABLES/interact.tscn" id="1_rv6y6"]
+[ext_resource type="Script" uid="uid://dykpt2qhoni65" path="res://src/ENTITIES/INTERACTABLES/objects/prueba_bolita.gd" id="2_2unty"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_fh5ds"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kac54"]
+
+[node name="prueba_bolita" unique_id=837258168 instance=ExtResource("1_rv6y6")]
+collision_layer = 16
+collision_mask = 11
+script = ExtResource("2_2unty")
+id = "bolita"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=2061317081]
+mesh = SubResource("SphereMesh_fh5ds")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1102589451]
+shape = SubResource("SphereShape3D_kac54")
