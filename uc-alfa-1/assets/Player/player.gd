@@ -52,6 +52,7 @@ var direction := Vector3()
 # Velocidad máxima permitida para evitar tirones o rebotes bruscos.
 @export var max_grab_speed := 14.0
 
+@onready var grab_controller: GrabController = $head/GrabController
 
 
 #--------- VARIABLES DE VELOCIDADES, GRAVEDAD Y MOVIMIENTO_DE_CAMARA  -------------
@@ -116,35 +117,24 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	# Si hay un objeto agarrado, se guía en el ciclo de física (paso fijo).
-	_update_grabbed_object(delta)
+	pass
 
 
 
 # Lee eventos del teclado y del rat?n para responder a acciones del jugador.
 func _input(event: InputEvent) -> void:
-	# Crea can_rotate e inicializa su valor con true.
+	# se pude rotar la camara 
 	var can_rotate := true
-	# Comprueba state_machine and state_machine.current_state; ejecuta el bloque indentado solo cuando la condicion sea verdadera.
+	# si hay estado de maquina y el estado actual 
 	if state_machine and state_machine.current_state:
-		# Guarda en can_rotate el resultado de state_machine.current_state.can_rotate_camera.
+		# pudeo rotar la camara 
 		can_rotate = state_machine.current_state.can_rotate_camera
-
-	# Comprueba event is InputEventMouseMotion and can_rotate; ejecuta el bloque indentado solo cuando la condicion sea verdadera.
 	if event is InputEventMouseMotion and can_rotate:
-		# Llama al metodo rotate_camera para realizar esta accion en este punto.
 		rotate_camera(event)
-	if Input.is_action_just_pressed("interact"):
-		# Si ya se está sosteniendo un objeto...
-		if grabbed_object:
-			# ...lo suelta limpiando la referencia.
-			release_object()
-		# Si no se sostiene ningún objeto...
-		else:
-			# ...intenta detectar y agarrar un objeto válido desde el ShapeCast3D.
-			_try_grab_from_cast()
+	# Delegamos la acción de agarrar/soltar al nodo GrabController.
+	if grab_controller:
+		grab_controller.is_input_grab(event)
 
-	# Comprueba Input.is_action_just_pressed("tree_person"); ejecuta el bloque indentado solo cuando la condicion sea verdadera.
-	# Comprueba Input.is_action_just_pressed("first_person"); ejecuta el bloque indentado solo cuando la condicion sea verdadera.
 
 
 # Lee la entrada del jugador y calcula la direcci?n del movimiento.
@@ -233,56 +223,3 @@ func see_mouse():
 		print("veo el mouse")
 		# Llama al metodo Input.set_mouse_mode para realizar esta accion en este punto.
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
-
-
-
-
-func _try_grab_from_cast() -> void:
-	# Si el ShapeCast3D no está colisionando con nada, termina la función.
-	if not grab_cast.is_colliding():
-		return
-
-	# Obtiene el primer resultado de colisión y extrae el nodo colisionador ("collider").
-	var collider = grab_cast.get_collision_result()[0]["collider"]
-	# Verifica si el colisionador pertenece a la clase personalizada 'ridgiBox'.
-	if collider is ridgiBox:
-		# Si ya teníamos uno agarrado, limpiamos su excepción primero.
-		if grabbed_object:
-			release_object()
-
-		grabbed_object = collider
-		# Evita que la caja sostenida empuje al jugador al colisionar con su cuerpo.
-		grabbed_object.add_collision_exception_with(self)
-
-
-# Función pública para soltar el objeto actual estableciendo la referencia en 'null'.
-func release_object() -> void:
-	# Si había un objeto agarrado, restauramos la colisión normal con el jugador.
-	if grabbed_object and is_instance_valid(grabbed_object):
-		grabbed_object.remove_collision_exception_with(self)
-
-	# Limpia la referencia del objeto sostenido para detener el seguimiento físico.
-	grabbed_object = null
-
-
-
-# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'grabbed_anchor'.
-# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'grabbed_anchor'.
-# Función auxiliar privada que guía físicamente el objeto agarrado hacia 'hand'.
-func _update_grabbed_object(delta: float) -> void:
-	# Si no hay ningún objeto agarrado o ya no es válido, sale temprano.
-	if not grabbed_object or not is_instance_valid(grabbed_object):
-		grabbed_object = null
-		return
-
-	# Evita división entre cero si delta fuera 0 en algún frame raro.
-	if delta <= 0.0:
-		return
-
-	# Calcula el vector desde la posición actual del objeto hasta la posición global del ancla.
-	var to_anchor := hand.global_position - grabbed_object.global_position
-	# Asigna velocidad lineal para llevar el RigidBody3D hacia 'hand' en el paso físico.
-	grabbed_object.linear_velocity = to_anchor / delta
-	# Atenúa la velocidad angular al 10% en cada paso para evitar giros sin control.
-	grabbed_object.angular_velocity *= 0.1

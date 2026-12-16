@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bwt00gkutu510" path="res://assets/Player/player.gd" id="1_537vi"]
 [ext_resource type="Script" uid="uid://bls7fsnd263y2" path="res://src/ENTITIES/state_machine.gd" id="1_xddmd"]
 [ext_resource type="Script" uid="uid://dwn73a5yi4u6y" path="res://assets/Player/ray_interact.gd" id="2_c58d1"]
+[ext_resource type="Script" uid="uid://de3ukwxujkf4e" path="res://assets/Player/grab_controller.gd" id="3_nrmjh"]
 [ext_resource type="Script" uid="uid://b66n103hsf0nu" path="res://src/ENTITIES/PLAYER/STATES/Idle.gd" id="4_pbekg"]
 [ext_resource type="Script" uid="uid://crb8swrus7ang" path="res://src/ENTITIES/PLAYER/STATES/walk.gd" id="5_2w38r"]
 [ext_resource type="Script" uid="uid://brejbhtocv6os" path="res://src/ENTITIES/PLAYER/STATES/run.gd" id="6_2w38r"]
@@ -68,6 +69,9 @@ material_override = SubResource("StandardMaterial3D_6befo")
 radius = 0.05
 
 [node name="Hand" type="Marker3D" parent="head/SpringArm3D" unique_id=1921299437]
+
+[node name="GrabController" type="Node3D" parent="head" unique_id=1295100323]
+script = ExtResource("3_nrmjh")
 
 [node name="StateMachine" type="Node" parent="." unique_id=829148665]
 script = ExtResource("1_xddmd")
