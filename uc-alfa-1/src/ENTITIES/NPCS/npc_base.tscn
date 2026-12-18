@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://643vqxvixs3g"]
+
+[ext_resource type="Script" uid="uid://by6vvoqhasmj" path="res://src/ENTITIES/NPCS/NPC_STATES/npc_state_machine.gd" id="1_7p6n2"]
+[ext_resource type="PackedScene" uid="uid://d3bgbf8da357e" path="res://src/ENTITIES/INTERACTABLES/interact.tscn" id="1_bq0hr"]
+[ext_resource type="Script" uid="uid://b0vnql66vmt8" path="res://src/ENTITIES/NPCS/npc_base.gd" id="1_iftf7"]
+[ext_resource type="Script" uid="uid://c4q8abx64k1gx" path="res://src/ENTITIES/NPCS/NPC_STATES/idle.gd" id="2_x50sh"]
+[ext_resource type="Script" uid="uid://2kich8w6g0mx" path="res://src/ENTITIES/NPCS/NPC_STATES/walk.gd" id="3_mrdun"]
+[ext_resource type="Script" uid="uid://yso002iy5yls" path="res://src/ENTITIES/NPCS/NPC_STATES/in_dialogue.gd" id="4_w8raf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7p6n2"]
+radius = 0.25
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bq0hr"]
+radius = 0.25
+height = 1.8
+
+[node name="NPCBase" type="CharacterBody3D" unique_id=1580277025]
+script = ExtResource("1_iftf7")
+
+[node name="NPCStateMachine" type="Node" parent="." unique_id=1125065604]
+script = ExtResource("1_7p6n2")
+
+[node name="Idle" type="Node" parent="NPCStateMachine" unique_id=259875528]
+script = ExtResource("2_x50sh")
+
+[node name="Walk" type="Node" parent="NPCStateMachine" unique_id=605545917]
+script = ExtResource("3_mrdun")
+
+[node name="InDialogue" type="Node" parent="NPCStateMachine" unique_id=391052990]
+script = ExtResource("4_w8raf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1435500089]
+shape = SubResource("CapsuleShape3D_7p6n2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1252101096]
+mesh = SubResource("CapsuleMesh_bq0hr")
+
+[node name="Interact" parent="." unique_id=837258168 instance=ExtResource("1_bq0hr")]
+script = null
+
+[node name="look_me" type="Marker3D" parent="." unique_id=1045132735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10338822, 0.73916596, 0)

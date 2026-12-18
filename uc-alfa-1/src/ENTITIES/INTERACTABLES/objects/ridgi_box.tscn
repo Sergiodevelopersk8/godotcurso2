@@ -7,7 +7,7 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ixpbm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jovee"]
-size = Vector3(1.5874023, 1.0870361, 1.071167)
+size = Vector3(1.1461182, 1.0870361, 1.071167)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jovee"]
 
@@ -34,5 +34,5 @@ script = ExtResource("3_nh005")
 id = "Cubo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interact" unique_id=30522731]
-transform = Transform3D(1, 0, 0, 0, 0.99962026, -0.027555672, 0, 0.027555672, 0.99962026, -0.005126953, 0.042521015, 0.036769155)
+transform = Transform3D(1, 0, 0, 0, 0.99962026, -0.027555672, 0, 0.027555672, 0.99962026, 0.00982666, 0.042521015, 0.036769155)
 shape = SubResource("BoxShape3D_jovee")

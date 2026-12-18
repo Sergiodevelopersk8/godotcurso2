@@ -14,7 +14,11 @@
 radius = 0.25
 height = 1.8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7p6n2"]
+albedo_color = Color(1, 0.13725491, 1, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6befo"]
+material = SubResource("StandardMaterial3D_7p6n2")
 radius = 0.25
 height = 1.8
 
