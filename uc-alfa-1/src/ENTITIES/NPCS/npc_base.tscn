@@ -20,6 +20,7 @@ script = ExtResource("1_iftf7")
 
 [node name="NPCStateMachine" type="Node" parent="." unique_id=1125065604]
 script = ExtResource("1_7p6n2")
+initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="NPCStateMachine" unique_id=259875528]
 script = ExtResource("2_x50sh")
@@ -37,7 +38,6 @@ shape = SubResource("CapsuleShape3D_7p6n2")
 mesh = SubResource("CapsuleMesh_bq0hr")
 
 [node name="Interact" parent="." unique_id=837258168 instance=ExtResource("1_bq0hr")]
-script = null
 
 [node name="look_me" type="Marker3D" parent="." unique_id=1045132735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10338822, 0.73916596, 0)

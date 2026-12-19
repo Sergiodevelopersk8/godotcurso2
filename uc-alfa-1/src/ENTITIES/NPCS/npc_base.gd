@@ -8,7 +8,8 @@ class_name CharacterNPC
 
 @export var idName: String
 
-@onready var interaccion: Interact = $Interact
+@onready var interaccion: Area3D = $Interact
+
 
 @onready var state_machine: Node = $NPCStateMachine
 @onready var walk: NPCWalk = $NPCStateMachine/Walk
